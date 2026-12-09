@@ -2,70 +2,116 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://kuzeyfirat44.github.io/racing-manual/</loc>
-    <lastmod>2026-10-02</lastmod>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://kuzeyfirat44.github.io/racing-manual/index.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
   </url>
   <url>
     <loc>https://kuzeyfirat44.github.io/racing-manual/imsa.html</loc>
-    <lastmod>2026-10-02</lastmod>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://kuzeyfirat44.github.io/racing-manual/f1.html</loc>
-    <lastmod>2026-10-02</lastmod>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://kuzeyfirat44.github.io/racing-manual/indycar.html</loc>
-    <lastmod>2026-10-02</lastmod>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://kuzeyfirat44.github.io/racing-manual/wec.html</loc>
-    <lastmod>2026-10-02</lastmod>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://kuzeyfirat44.github.io/racing-manual/gt3.html</loc>
-    <lastmod>2026-10-02</lastmod>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://kuzeyfirat44.github.io/racing-manual/gt1.html</loc>
-    <lastmod>2026-10-02</lastmod>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://kuzeyfirat44.github.io/racing-manual/nascar.html</loc>
-    <lastmod>2026-10-02</lastmod>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://kuzeyfirat44.github.io/racing-manual/super-gt.html</loc>
-    <lastmod>2026-10-02</lastmod>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://kuzeyfirat44.github.io/racing-manual/dtm.html</loc>
-    <lastmod>2026-10-02</lastmod>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://kuzeyfirat44.github.io/racing-manual/circuits.html</loc>
-    <lastmod>2026-10-02</lastmod>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://kuzeyfirat44.github.io/racing-manual/compare.html</loc>
-    <lastmod>2026-10-02</lastmod>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://kuzeyfirat44.github.io/racing-manual/race-weekend.html</loc>
-    <lastmod>2026-10-02</lastmod>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://kuzeyfirat44.github.io/racing-manual/terms.html</loc>
-    <lastmod>2026-10-02</lastmod>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://kuzeyfirat44.github.io/racing-manual/quiz.html</loc>
-    <lastmod>2026-10-02</lastmod>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://kuzeyfirat44.github.io/racing-manual/sources.html</loc>
-    <lastmod>2026-10-02</lastmod>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
   </url>
   <url>
     <loc>https://kuzeyfirat44.github.io/racing-manual/car-manual.html</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kuzeyfirat44.github.io/racing-manual/404.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>never</changefreq>
+    <priority>0.1</priority>
   </url>
 </urlset>
