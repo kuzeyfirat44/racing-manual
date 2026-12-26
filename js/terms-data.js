@@ -10,7 +10,7 @@ window.RM_TERMS = {
  "DRS (Drag Reduction System)": "A moveable rear wing flap that reduced drag to give extra speed on straights. From 2011 to 2025, drivers could open it in set zones when within one second of the car ahead, to help overtaking.",
  "Qualifying": "A time-trial session held before the race to determine the starting grid order. Qualifying is split into three knockout rounds (Q1, Q2, Q3), with the slowest drivers eliminated after each round.",
  "Constructor": "The team/manufacturer that builds the F1 car — examples include Mercedes, Ferrari, Red Bull Racing, McLaren. The Constructors' Championship is awarded to the team that scores the most combined points from both of its drivers across a season.",
- "Parc Ferme": "French for \"closed park\" — a strict set of regulations that prevents teams from making significant changes to their cars between qualifying and the race. Once a car enters parc fermé (after qualifying), only minor adjustments are allowed.",
+ "Parc Ferme": "French for \"closed park\" — a strict set of regulations that prevents teams from making significant changes to their cars between qualifying and the race. Once a car enters parc ferme (after qualifying), only minor adjustments are allowed.",
  "Power Unit": "Modern F1's term for the complete propulsion system — a 1.6-litre turbocharged V6 combined with electric motor-generators that harvest and deploy energy.",
  "Undercut / Overcut": "Pit stop strategies used to gain track position. An undercut means pitting earlier than your rival to gain an advantage with fresh tyres on clear track.",
  "Indianapolis 500": "The 500-mile race (200 laps) held every May at the Indianapolis Motor Speedway since 1911. Known as \"The Greatest Spectacle in Racing\", it draws more than 300,000 spectators and is part of motorsport's Triple Crown.",
@@ -64,5 +64,5 @@ window.RM_TERMS = {
  "GT500 / GT300": "Super GT's two classes. GT500 is the top class of factory-built cars with about 600+ horsepower.",
  "Success Ballast": "Extra weight added to cars that score points, to stop one team from running away with the title. The more you score, the heavier your car becomes, until the ballast is removed for the final round.",
  "Class One": "A set of shared technical rules created by the DTM and Super GT so their cars could race each other. It used 2.",
- "Touring Car": "A racing car based on a road-going saloon or coupé, like the Mercedes 190E or Alfa Romeo 155. Touring car racing is famous for close, contact-heavy battles because the cars look like what fans drive every day."
+ "Touring Car": "A racing car based on a road-going saloon or coupe, like the Mercedes 190E or Alfa Romeo 155. Touring car racing is famous for close, contact-heavy battles because the cars look like what fans drive every day."
 };
