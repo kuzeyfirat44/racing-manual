@@ -22,10 +22,11 @@
 <link rel="manifest" href="webmanifest.json">
 <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('rm-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&family=Bebas+Neue&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Bebas+Neue&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=2">
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 <!-- NAV -->
 <nav>
   <a class="nav-logo" href="index.html">The Racing Manual</a>
@@ -76,12 +77,12 @@
 
 <div class="crumbs"><a href="index.html">Home</a> / Guides / <span aria-current="page">Compare the Cars</span></div>
 
-<main class="page-main">
+<main class="page-main" id="main" tabindex="-1">
 <!-- ══ COMPARE ══ -->
 <section id="compare">
   <div class="section-header reveal">
     <p class="section-eyebrow eyebrow-gold">Head to Head</p>
-    <h2 class="section-title">Compare<br>The Cars</h2>
+    <h1 class="section-title">Compare<br>The Cars</h1>
     <p class="section-desc">Every car on this site side by side. Filter by championship, or click a column heading to sort by power, weight or year.</p>
   </div>
 
@@ -151,8 +152,8 @@
   </div>
 </div>
 
-<script src="js/terms-data.js"></script>
-<script src="js/main.js"></script>
+<script src="js/terms-data.js?v=2"></script>
+<script src="js/main.js?v=2"></script>
 </body>
 </html>
 

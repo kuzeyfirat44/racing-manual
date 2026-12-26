@@ -5,7 +5,11 @@ const timelineItems = document.querySelectorAll('.timeline-item');
 const observer = new IntersectionObserver((entries) => {
   entries.forEach(entry => {
     if (entry.isIntersecting) {
-      entry.target.classList.add('visible');
+      const el = entry.target;
+      el.classList.add('visible');
+      observer.unobserve(el);
+      // after the entrance finishes, let hover effects take over
+      setTimeout(() => el.classList.add('done'), 1100);
     }
   });
 }, {
@@ -38,6 +42,13 @@ timelineItems.forEach(el => observer.observe(el));
     });
     chips.appendChild(b);
   });
+  const empty = document.createElement('div');
+  empty.className = 'term-empty';
+  empty.hidden = true;
+  empty.setAttribute('role', 'status');
+  empty.innerHTML = '<p>No terms match that search.</p><button type="button" class="chip">Show all terms</button>';
+  empty.querySelector('button').addEventListener('click', () => { search.value = ''; chips.firstChild.click(); search.focus(); });
+  count.after(empty);
   function apply() {
     const q = search.value.trim().toLowerCase();
     let shown = 0;
@@ -46,6 +57,7 @@ timelineItems.forEach(el => observer.observe(el));
       c.hidden = !ok;
       if (ok) { shown++; c.classList.add('visible'); }
     });
+    empty.hidden = shown > 0;
     count.textContent = shown === cards.length ? cards.length + ' terms' : shown + ' of ' + cards.length + ' terms';
   }
   search.addEventListener('input', apply);
@@ -105,7 +117,7 @@ timelineItems.forEach(el => observer.observe(el));
     });
     body.innerHTML = rows.map(c =>
       `<tr><td>${c[0]}</td><td><span class="series-dot" style="background:${S[c[1]]}"></span>${c[1]}</td>` +
-      `<td class="num">${c[2]}</td><td>${c[3]}</td><td class="num">${c[5]}</td>` +
+      `<td class="num">${c[2]}</td><td>${c[3]}</td><td class="num">${c[4] ? `<span class="hp-cell"><span class="hp-bar" aria-hidden="true"><i style="width:${Math.min(100, c[4] / 10)}%;background:${S[c[1]]}"></i></span><span class="hp-val">${c[5]}</span></span>` : c[5]}</td>` +
       `<td class="num">${c[6] ? c[6].toLocaleString('en-US') + ' kg' : '—'}</td></tr>`).join('');
     document.querySelectorAll('.compare-table th button').forEach(b => {
       const on = b.dataset.sort === sortKey;
@@ -138,15 +150,16 @@ timelineItems.forEach(el => observer.observe(el));
     ['Who is the only driver to win the Indy 500, the Daytona 500 and the F1 World Championship?', ['A.J. Foyt', 'Mario Andretti', 'Jimmie Johnson', 'Nigel Mansell'], 1, 'Mario Andretti won Daytona in 1967, Indianapolis in 1969 and the F1 title in 1978.'],
     ['Which GT car won Le Mans outright in 1995, beating the prototypes?', ['Ferrari F40', 'Porsche 911 GT1', 'McLaren F1 GTR', 'Mercedes CLK GTR'], 2, 'The McLaren F1 GTR won on its first attempt, in a race with around 17 hours of rain.'],
   ];
-  let i = 0, score = 0;
+  let i = 0, score = 0, log = [];
+  const readBest = () => { try { return +localStorage.getItem('rm-quiz-best') || 0; } catch (e) { return 0; } };
   function show() {
     if (i >= Q.length) return finish();
     const [q, opts, ans, why] = Q[i];
     card.innerHTML = `<div class="quiz-progress">Question ${i + 1} of ${Q.length}</div>
       <div class="quiz-bar"><span style="width:${(i / Q.length) * 100}%"></span></div>
       <div class="quiz-question">${q}</div>
-      <div class="quiz-options">${opts.map((o, k) => `<button type="button" class="quiz-option" data-k="${k}">${o}</button>`).join('')}</div>
-      <div class="quiz-feedback"></div>
+      <div class="quiz-options">${opts.map((o, k) => `<button type="button" class="quiz-option" data-k="${k}"><span class="quiz-key" aria-hidden="true">${k + 1}</span><span>${o}</span></button>`).join('')}</div>
+      <div class="quiz-feedback" aria-live="polite"></div>
       <button type="button" class="quiz-next" hidden>${i === Q.length - 1 ? 'See my score' : 'Next question'}</button>`;
     const fb = card.querySelector('.quiz-feedback');
     const next = card.querySelector('.quiz-next');
@@ -156,6 +169,7 @@ timelineItems.forEach(el => observer.observe(el));
         x.disabled = true;
         if (+x.dataset.k === ans) x.classList.add('correct');
       });
+      log.push(k === ans);
       if (k === ans) { score++; fb.textContent = 'Correct! ' + why; }
       else { b.classList.add('wrong'); fb.textContent = 'Not quite. ' + why; }
       next.hidden = false;
@@ -166,13 +180,24 @@ timelineItems.forEach(el => observer.observe(el));
   function finish() {
     const msg = score === Q.length ? 'Perfect score, you could run this website!' :
       score >= 7 ? 'Great result, you clearly know your racing.' :
-      score >= 4 ? 'Not bad! Scroll back up and try again.' : 'Time for another lap of the page!';
+      score >= 4 ? 'Not bad! Read a few more chapters and try again.' : 'Time for another lap of the manual!';
+    const before = readBest();
+    const best = Math.max(before, score);
+    try { localStorage.setItem('rm-quiz-best', best); } catch (e) {}
     card.innerHTML = `<div class="quiz-progress">Your result</div>
       <div class="quiz-score">${score} / ${Q.length}</div>
+      <p class="quiz-best">${score > before && before ? 'New personal best!' : 'Your best: ' + best + ' / ' + Q.length}</p>
       <p class="quiz-feedback">${msg}</p>
-      <button type="button" class="quiz-next">Play again</button>`;
-    card.querySelector('.quiz-next').addEventListener('click', () => { i = 0; score = 0; show(); });
+      <button type="button" class="quiz-next">Play again</button>
+      <ul class="quiz-review">${Q.map(([q, opts, ans], n) => `<li><span class="${log[n] ? 'ok' : 'no'}" role="img" aria-label="${log[n] ? 'Correct' : 'Wrong'}">${log[n] ? '&#10003;' : '&#10005;'}</span><span><b>${q}</b>${opts[ans]}</span></li>`).join('')}</ul>`;
+    card.querySelector('.quiz-next').addEventListener('click', () => { i = 0; score = 0; log = []; show(); });
   }
+  // number keys pick an answer
+  document.addEventListener('keydown', e => {
+    if (e.ctrlKey || e.metaKey || e.altKey || /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)) return;
+    const b = card.querySelector('.quiz-option[data-k="' + (+e.key - 1) + '"]:not(:disabled)');
+    if (b) b.click();
+  });
   show();
 })();
 
@@ -185,6 +210,8 @@ timelineItems.forEach(el => observer.observe(el));
     const light = root.getAttribute('data-theme') === 'light';
     btn.querySelector('span').textContent = light ? 'Dark' : 'Light';
     btn.setAttribute('aria-label', light ? 'Switch to dark mode' : 'Switch to light mode');
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.content = getComputedStyle(root).getPropertyValue('--bg').trim();
   };
   btn.addEventListener('click', () => {
     const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
@@ -257,6 +284,8 @@ timelineItems.forEach(el => observer.observe(el));
   const btn = document.getElementById('contents-btn');
   const panel = document.getElementById('contents-panel');
   if (!btn || !panel) return;
+  const here = location.pathname.split('/').pop() || 'index.html';
+  panel.querySelectorAll('a').forEach(a => { if (a.getAttribute('href') === here) a.setAttribute('aria-current', 'page'); });
   const open = state => {
     panel.hidden = !state;
     btn.setAttribute('aria-expanded', state);

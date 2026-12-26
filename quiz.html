@@ -22,10 +22,11 @@
 <link rel="manifest" href="webmanifest.json">
 <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('rm-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&family=Bebas+Neue&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Bebas+Neue&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=2">
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 <!-- NAV -->
 <nav>
   <a class="nav-logo" href="index.html">The Racing Manual</a>
@@ -76,13 +77,13 @@
 
 <div class="crumbs"><a href="index.html">Home</a> / Guides / <span aria-current="page">Did You Know? Quiz</span></div>
 
-<main class="page-main">
+<main class="page-main" id="main" tabindex="-1">
 <!-- ══ QUIZ ══ -->
 <div class="section-strip">
 <section id="quiz">
   <div class="section-header reveal">
     <p class="section-eyebrow eyebrow-gold">Test Yourself</p>
-    <h2 class="section-title">Did You<br>Know?</h2>
+    <h1 class="section-title">Did You<br>Know?</h1>
     <p class="section-desc">Ten questions, all answered somewhere on this site. How much did you learn?</p>
   </div>
   <div class="quiz-card reveal" id="quiz-card" aria-live="polite">
@@ -132,8 +133,8 @@
   </div>
 </div>
 
-<script src="js/terms-data.js"></script>
-<script src="js/main.js"></script>
+<script src="js/terms-data.js?v=2"></script>
+<script src="js/main.js?v=2"></script>
 </body>
 </html>
 

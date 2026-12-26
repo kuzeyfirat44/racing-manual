@@ -22,10 +22,11 @@
 <link rel="manifest" href="webmanifest.json">
 <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('rm-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&family=Bebas+Neue&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Bebas+Neue&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=2">
 </head>
-<body>
+<body style="--page:var(--accent-f1)">
+<a class="skip-link" href="#main">Skip to content</a>
 <!-- NAV -->
 <nav>
   <a class="nav-logo" href="index.html">The Racing Manual</a>
@@ -76,12 +77,12 @@
 
 <div class="crumbs"><a href="index.html">Home</a> / Championships / <span aria-current="page">Formula 1</span></div>
 
-<main class="page-main">
+<main class="page-main" id="main" tabindex="-1">
 <!-- ══ FORMULA 1 ══ -->
 <div class="section-strip">
 <section id="f1">
   <div class="series-banner reveal" style="--series:var(--accent-f1)">
-    <img src="images/banners/f1.webp" alt="" loading="lazy" decoding="async">
+    <img src="images/banners/f1.webp" alt="" fetchpriority="high" decoding="async">
     <div class="series-banner-text">
       <span class="series-banner-name">Formula 1</span>
       <span class="series-banner-meta">Since 1950 · World Championship</span>
@@ -89,7 +90,7 @@
   </div>
   <div class="section-header reveal">
     <p class="section-eyebrow eyebrow-f1">FIA Formula 1 World Championship</p>
-    <h2 class="section-title">The Pinnacle of<br>Motorsport</h2>
+    <h1 class="section-title">The Pinnacle of<br>Motorsport</h1>
     <p class="section-desc">Since 1950, Formula 1 has been the ultimate test of driver skill, engineering excellence, and raw speed. The fastest, most technologically advanced racing cars on Earth, driven by the greatest talents in motorsport history.</p>
   </div>
 
@@ -140,11 +141,11 @@
     <div id="driver-michael-schumacher" class="driver-card reveal reveal-delay-2">
       <div class="driver-header">
         <img loading="lazy" decoding="async" src="images/img02.webp" alt="Michael Schumacher" class="driver-photo">
-        <div class="driver-number" style="color:#dc0000">1</div>
+        <div class="driver-number" style="color:#f04444">1</div>
         <div class="driver-info">
           <div class="driver-name">Michael Schumacher</div>
           <div class="driver-nat"><img loading="lazy" decoding="async" class="flag" src="images/flags/de.png" alt=""> Germany</div>
-          <span class="driver-tag" style="background:rgba(220,0,0,0.15);color:#dc0000">Record Breaker</span>
+          <span class="driver-tag" style="background:rgba(220,0,0,0.15);color:#f04444">Record Breaker</span>
         </div>
       </div>
       <div class="driver-body">
@@ -184,11 +185,11 @@
     <div id="driver-fernando-alonso" class="driver-card reveal reveal-delay-1">
       <div class="driver-header">
         <img loading="lazy" decoding="async" src="images/img04.webp" alt="Fernando Alonso" class="driver-photo">
-        <div class="driver-number" style="color:#0090D0">14</div>
+        <div class="driver-number" style="color:#22a7e0">14</div>
         <div class="driver-info">
           <div class="driver-name">Fernando Alonso</div>
           <div class="driver-nat"><img loading="lazy" decoding="async" class="flag" src="images/flags/es.png" alt=""> Spain</div>
-          <span class="driver-tag" style="background:rgba(0,144,208,0.15);color:#0090D0">El Matador</span>
+          <span class="driver-tag" style="background:rgba(0,144,208,0.15);color:#22a7e0">El Matador</span>
         </div>
       </div>
       <div class="driver-body">
@@ -204,7 +205,7 @@
 
   </div>
 
-  <h3 class="section-title" style="margin-top:4rem;margin-bottom:2rem;font-size:2.5rem">The Cars That Dominated</h3>
+  <h2 class="section-title section-sub">The Cars That Dominated</h2>
 
   <div class="car-grid grid-2x2">
 
@@ -215,7 +216,7 @@
       </div>
       <div class="car-body">
         <div class="car-make">Mercedes-AMG Petronas</div>
-        <h4 class="car-name">W11 EQ Performance</h4>
+        <h3 class="car-name">W11 EQ Performance</h3>
         <p class="car-desc">The most dominant F1 car of the modern era. Lewis Hamilton's 2020 Mercedes W11 won 13 of 17 races, secured both championships by enormous margins, and demonstrated a level of technical superiority rarely seen in F1. The W11 was the ultimate expression of Mercedes' hybrid-era dominance.</p>
         <div class="car-specs">
           <div class="spec">
@@ -245,7 +246,7 @@
       </div>
       <div class="car-body">
         <div class="car-make">Scuderia Ferrari</div>
-        <h4 class="car-name">F2004</h4>
+        <h3 class="car-name">F2004</h3>
         <p class="car-desc">Perhaps the greatest F1 car ever built. Michael Schumacher's Ferrari F2004 won 15 of 18 races in 2004, a level of dominance that may never be matched. The F2004's V10 engine, handling perfection, and Schumacher's brilliance combined to create the most unstoppable force F1 has ever seen.</p>
         <div class="car-specs">
           <div class="spec">
@@ -275,7 +276,7 @@
       </div>
       <div class="car-body">
         <div class="car-make">McLaren Honda</div>
-        <h4 class="car-name">MP4/4</h4>
+        <h3 class="car-name">MP4/4</h3>
         <p class="car-desc">The car of legends. Ayrton Senna and Alain Prost's McLaren MP4/4 won 15 of 16 races in 1988, one of the most dominant single seasons in F1 history. Powered by Honda's turbocharged V6, the MP4/4 was a technical masterpiece that left the competition utterly demoralized.</p>
         <div class="car-specs">
           <div class="spec">
@@ -305,7 +306,7 @@
       </div>
       <div class="car-body">
         <div class="car-make">Renault F1 Team</div>
-        <h4 class="car-name">R25</h4>
+        <h3 class="car-name">R25</h3>
         <p class="car-desc">The car that ended Ferrari's dynasty. Fernando Alonso's Renault R25 was a perfectly balanced machine: fast, reliable, and kind to its tyres. Alonso's brilliance combined with the R25's consistency made him the youngest F1 champion in history at the time, aged just 24, breaking Michael Schumacher's five-year winning streak.</p>
         <div class="car-specs">
           <div class="spec">
@@ -378,8 +379,8 @@
   </div>
 </div>
 
-<script src="js/terms-data.js"></script>
-<script src="js/main.js"></script>
+<script src="js/terms-data.js?v=2"></script>
+<script src="js/main.js?v=2"></script>
 </body>
 </html>
 
