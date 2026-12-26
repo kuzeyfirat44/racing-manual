@@ -22,10 +22,11 @@
 <link rel="manifest" href="webmanifest.json">
 <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('rm-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&family=Bebas+Neue&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Bebas+Neue&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=2">
 </head>
-<body>
+<body style="--page:var(--accent-gt1)">
+<a class="skip-link" href="#main">Skip to content</a>
 <!-- NAV -->
 <nav>
   <a class="nav-logo" href="index.html">The Racing Manual</a>
@@ -76,11 +77,11 @@
 
 <div class="crumbs"><a href="index.html">Home</a> / Championships / <span aria-current="page">GT1 Era</span></div>
 
-<main class="page-main">
+<main class="page-main" id="main" tabindex="-1">
 <!-- ══ GT1 / BPR ══ -->
 <section id="gt1">
   <div class="series-banner reveal" style="--series:var(--accent-gt1)">
-    <img src="images/banners/gt1.webp" alt="" loading="lazy" decoding="async">
+    <img src="images/banners/gt1.webp" alt="" fetchpriority="high" decoding="async">
     <div class="series-banner-text">
       <span class="series-banner-name">GT1</span>
       <span class="series-banner-meta">1994–1999 · BPR & FIA GT</span>
@@ -88,7 +89,7 @@
   </div>
   <div class="section-header reveal">
     <p class="section-eyebrow eyebrow-gt1">BPR Global GT Series · FIA GT Championship</p>
-    <h2 class="section-title">Late 90s GT1 &<br>The Supercar Wars</h2>
+    <h1 class="section-title">Late 90s GT1 &<br>The Supercar Wars</h1>
     <p class="section-desc">From 1994 to 1999, the BPR Global GT Series and then the FIA GT Championship produced the most spectacular and emotionally charged GT racing ever witnessed. Road-derived supercars from McLaren, Ferrari, Porsche and Mercedes battled in barely controlled fury.</p>
   </div>
 
@@ -144,7 +145,7 @@
     </div>
   </div>
 
-  <h3 class="section-title" style="margin-top:4rem;margin-bottom:2rem;font-size:2.5rem">The GT1 Machines</h3>
+  <h2 class="section-title section-sub">The GT1 Machines</h2>
 
   <div class="car-grid">
 
@@ -155,7 +156,7 @@
       </div>
       <div class="car-body">
         <div class="car-make">McLaren</div>
-        <h4 class="car-name">F1 GTR</h4>
+        <h3 class="car-name">F1 GTR</h3>
         <p class="car-desc">A road car that won Le Mans. Gordon Murray's McLaren F1 was never designed to race, but the GTR version with its BMW V12 won Le Mans in 1995 on its first attempt. In 1997 the 'Longtail' version arrived to fight Mercedes and Porsche. 28 racing chassis were built.</p>
         <div class="car-specs">
           <div class="spec">
@@ -185,7 +186,7 @@
       </div>
       <div class="car-body">
         <div class="car-make">AMG-Mercedes</div>
-        <h4 class="car-name">CLK GTR</h4>
+        <h3 class="car-name">CLK GTR</h3>
         <p class="car-desc">Built to win from a blank sheet of paper. The CLK GTR was developed as a racing car first, with road cars built afterwards to satisfy homologation rules. It won the FIA GT title in 1997, and with its CLK LM successor Mercedes won every race in 1998.</p>
         <div class="car-specs">
           <div class="spec">
@@ -215,7 +216,7 @@
       </div>
       <div class="car-body">
         <div class="car-make">Porsche</div>
-        <h4 class="car-name">911 GT1</h4>
+        <h3 class="car-name">911 GT1</h3>
         <p class="car-desc">A 911 in name only. The GT1 put a water-cooled twin-turbo flat-six in the middle of the car and wore 911-style headlights. It finished 2nd at Le Mans on its 1996 debut, and in 1998 the GT1-98 gave Porsche a 1-2 finish and its 16th Le Mans win.</p>
         <div class="car-specs">
           <div class="spec">
@@ -287,8 +288,8 @@
   </div>
 </div>
 
-<script src="js/terms-data.js"></script>
-<script src="js/main.js"></script>
+<script src="js/terms-data.js?v=2"></script>
+<script src="js/main.js?v=2"></script>
 </body>
 </html>
 

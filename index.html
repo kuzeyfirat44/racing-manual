@@ -23,10 +23,11 @@
 <link rel="manifest" href="webmanifest.json">
 <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('rm-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&family=Bebas+Neue&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Bebas+Neue&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=2">
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 
 <!-- HERO -->
 <div class="hero" id="top">
@@ -126,7 +127,7 @@
   </div>
 </div>
 
-<main class="page-main">
+<main class="page-main" id="main" tabindex="-1">
 <section id="championships">
   <div class="section-header reveal">
     <p class="section-eyebrow eyebrow-gold">Nine Championships</p>
@@ -305,8 +306,8 @@
   </div>
 </div>
 
-<script src="js/terms-data.js"></script>
-<script src="js/main.js"></script>
+<script src="js/terms-data.js?v=2"></script>
+<script src="js/main.js?v=2"></script>
 <script>
 // Old single-page links like index.html#f1 -> the new page for that section
 (function () {
